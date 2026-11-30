@@ -1669,7 +1669,7 @@
     <field name="EncodedText" required="N" />
    </group>
   </message>
-  <message name="OrderMassCancelRequest" msgcat="app" msgtype="s">
+  <message name="BulkCancelRequest" msgcat="app" msgtype="s">
    <field name="ClOrdID" required="Y" />
    <field name="CancelPairs" required="Y" />
   </message>
@@ -1829,6 +1829,7 @@
    <value enum="l" description="BID_RESPONSE" />
    <value enum="L" description="LIST_EXECUTE" />
    <value enum="m" description="LIST_STRIKE_PRICE" />
+   <value enum="s" description="BULK_CANCEL" />
    <value enum="M" description="LIST_STATUS_REQUEST" />
    <value enum="N" description="LIST_STATUS" />
    <value enum="P" description="ALLOCATION_ACK" />
