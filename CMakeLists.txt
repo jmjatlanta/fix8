@@ -67,7 +67,7 @@ fix8_addoption("FIX8_BUILD_ALL_WARNINGS|enable building with all warnings|true")
 fix8_addoption("FIX8_BUILD_DOXYGEN_DOCS|enable building of self documentation|false")
 fix8_addoption("FIX8_BUILD_MINIMAL_POCO|build only required Poco components|true")
 fix8_addoption("FIX8_BUILD_EP264|enable building of FIX50SP2_EP264 schema library|false")
-fix8_addoption("FIX8_BUILD_POCO_VERSION|Poco tag to download|poco-1.14.2-release")
+fix8_addoption("FIX8_BUILD_POCO_VERSION|Poco tag to download|poco-1.15.4-release")
 fix8_addoption("FIX8_BUILD_TBB_VERSION|TBB tag to download|v2022.2.0")
 fix8_addoption("FIX8_BUILD_GOOGLETEST_VERSION|GoogleTest tag to download|v1.18.0")
 fix8_addoption("FIX8_BUILD_ZLIB_VERSION|zlib tag to download (windows only)|v1.3.1")
@@ -84,6 +84,19 @@ foreach(schema ${FIX8_SCHEMAS})
 	endif()
 endforeach()
 message("-- Build: FIX schema libraries: ${Green}${FIX8_SCHEMAS}${Reset}")
+
+set(fix8_all_exchange_schemas FIX42_ClearStreet FIX42_Lime TSX_EXCHANGE_FIX43)
+if(NOT DEFINED FIX8_EXCHANGE_SCHEMAS) # a parent project may set this as a normal variable
+	set(FIX8_EXCHANGE_SCHEMAS "" CACHE STRING "exchange schema libraries to build (contrib/exchangeSchemas)")
+endif()
+foreach(schema ${FIX8_EXCHANGE_SCHEMAS})
+	if(NOT schema IN_LIST fix8_all_exchange_schemas)
+		message(FATAL_ERROR "${BoldRed}FIX8_EXCHANGE_SCHEMAS: unknown schema ${schema} (choose from ${fix8_all_exchange_schemas})${Reset}")
+	endif()
+endforeach()
+if(FIX8_EXCHANGE_SCHEMAS)
+	message("-- Build: exchange schema libraries: ${Green}${FIX8_EXCHANGE_SCHEMAS}${Reset}")
+endif()
 
 # ---------------------------------------------------------------------------------------------
 # deps
@@ -269,6 +282,14 @@ if(FIX8_BUILD_EP264)
 	if(FIX8_INSTALL)
 		install(TARGETS FIX50SP2_EP264)
 	endif()
+endif()
+
+# exchange-specific schema libs (FIX8_EXCHANGE_SCHEMAS selects which)
+foreach(schema ${FIX8_EXCHANGE_SCHEMAS})
+	fix8_gen_shared_library(${schema} contrib/exchangeSchemas/${schema}.xml --verbose --namespace ${schema} -p ${schema})
+endforeach()
+if(FIX8_INSTALL AND FIX8_EXCHANGE_SCHEMAS)
+	install(TARGETS ${FIX8_EXCHANGE_SCHEMAS})
 endif()
 
 # ---------------------------------------------------------------------------------------------

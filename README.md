@@ -230,7 +230,7 @@ names (e.g. `BUILD_UNITTESTS`) are still accepted, with a deprecation warning.
 |`FIX8_BUILD_EXAMPLES`|enable building test applications (`f8test`, `f8print`, `harness`, `hftest`)|*top-level*| `-DFIX8_BUILD_EXAMPLES:bool=false`|
 |`FIX8_BUILD_ALL_WARNINGS`|enable building with all warnings|`true`| `-DFIX8_BUILD_ALL_WARNINGS:bool=false`|
 |`FIX8_BUILD_DOXYGEN_DOCS`|enable building of self documentation|`false`| `-DFIX8_BUILD_DOXYGEN_DOCS:bool=true`|
-|`FIX8_BUILD_POCO_VERSION`|Poco tag to download|`poco-1.14.2-release`|`-DFIX8_BUILD_POCO_VERSION:string=poco-1.12.5-release`|
+|`FIX8_BUILD_POCO_VERSION`|Poco tag to download|`poco-1.15.4-release`|`-DFIX8_BUILD_POCO_VERSION:string=poco-1.12.5-release`|
 |`FIX8_BUILD_TBB_VERSION`|TBB tag to download|`v2022.2.0`|`-DFIX8_BUILD_TBB_VERSION:string=v2021.12.0`|
 |`FIX8_BUILD_GOOGLETEST_VERSION`|GoogleTest tag to download|`v1.18.0`|`-DFIX8_BUILD_GOOGLETEST_VERSION:string=v1.16.0`|
 |`FIX8_BUILD_MINIMAL_POCO`|build only required Poco components|`true`|`-DFIX8_BUILD_MINIMAL_POCO:bool=false`|
